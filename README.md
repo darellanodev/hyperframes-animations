@@ -6,11 +6,15 @@ A collection of motion design and animations created with HyperFrames.
 
     pnpm install
 
-## Usage (from the repository root)
+## Usage
 
-    pnpm dev animations/panel_steps
-    pnpm check animations/panel_steps
-    pnpm render animations/panel_steps -o renders/panel_steps.mp4
+Pick an animation to see its commands:
+
+- [panel_steps](docs/usage.md#panel_steps)
+- [arm_display](docs/usage.md#arm_display)
+- [lower_third_slide](docs/usage.md#lower_third_slide)
+- [lower_third_slide2](docs/usage.md#lower_third_slide2)
+- [Extra render options](docs/usage.md#extra-render-options)
 
 ## Compositions
 
@@ -37,8 +41,8 @@ Open the **Comps** tab (left panel), click `index` or `right`, then press play.
 
 These are shortcuts for:
 
-    pnpm render animations/arm_display -o renders/arm_left.mp4
-    pnpm render animations/arm_display -c compositions/right.html -o renders/arm_right.mp4
+    pnpm render animations/arm_display --format webm -f 60 -q standard -o renders/arm_left.webm
+    pnpm render animations/arm_display -c compositions/right.html --format webm -f 60 -q standard -o renders/arm_right.webm
 
 Without `-c`, `index.html` is rendered.
 

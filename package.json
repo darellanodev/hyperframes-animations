@@ -6,8 +6,8 @@
     "dev": "hyperframes preview",
     "check": "hyperframes check",
     "render": "hyperframes render",
-    "render:arm-left": "hyperframes render animations/arm_display -o renders/arm_left.mp4",
-    "render:arm-right": "hyperframes render animations/arm_display -c compositions/right.html -o renders/arm_right.mp4"
+    "render:arm-left": "hyperframes render animations/arm_display --format webm -f 60 -q standard -o renders/arm_left.webm",
+    "render:arm-right": "hyperframes render animations/arm_display -c compositions/right.html --format webm -f 60 -q standard -o renders/arm_right.webm"
   },
   "devDependencies": {
     "hyperframes": "0.7.60"
