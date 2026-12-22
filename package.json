@@ -1,5 +1,6 @@
 {
   "name": "hyperframes-animations",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,6 +9,9 @@
     "render": "hyperframes render",
     "render:arm-left": "hyperframes render animations/arm_display --format webm -f 60 -q standard -o renders/arm_left.webm",
     "render:arm-right": "hyperframes render animations/arm_display -c compositions/right.html --format webm -f 60 -q standard -o renders/arm_right.webm"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "devDependencies": {
     "hyperframes": "0.7.60"

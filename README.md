@@ -4,6 +4,8 @@ A collection of motion design and animations created with HyperFrames.
 
 ## Install (once, at the repository root)
 
+Requires Node.js 22 or later.
+
     pnpm install
 
 ## Usage
@@ -50,3 +52,4 @@ Without `-c`, `index.html` is rendered.
 
 Create `animations/<name>/` with `index.html`, `meta.json` and `hyperframes.json`.
 No `package.json` is needed.
+Put libraries and fonts in `assets/vendor/` instead of loading them from a CDN.
