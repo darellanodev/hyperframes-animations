@@ -1,204 +1,86 @@
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=1920, height=1080">
-        <title>Lower Third Slide 2</title>
-        <link rel="stylesheet" href="assets/vendor/poppins.css" />
-        <script src="assets/vendor/gsap.min.js"></script>
-        <style>
-            * {
-                box-sizing: border-box;
-            }
-            body {
-                margin: 0;
-            }
-            #root {
-                position: relative;
-                width: 1920px;
-                height: 1080px;
-                overflow: hidden;
-                background: transparent;
-            }
-            .clip {
-                position: absolute;
-                inset: 0;
-            }
-            #stage {
-                position: relative;
-                width: 100%;
-                height: 100%;
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                align-items: center;
-                padding: 48px;
-                font-family: "Poppins", system-ui, "Segoe UI", sans-serif;
-            }
-            #card-slot {
-                grid-column: 3;
-                justify-self: end;
-                width: 90%;
-                max-width: 520px;
-            }
-            #card {
-                position: relative;
-                overflow: hidden;
-                background: rgba(15, 23, 42, 0.88);
-                backdrop-filter: blur(10px);
-                border: 1.5px solid rgba(186, 230, 253, 0.45);
-                border-radius: 18px;
-                padding: 22px 24px 22px 28px;
-                color: #f8fafc;
-                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-            }
-            #card-accent {
-                position: absolute;
-                left: 0;
-                top: 0;
-                bottom: 0;
-                width: 6px;
-                background: linear-gradient(180deg, #38bdf8, #e0f2fe);
-                opacity: 0.7;
-            }
-            #card-header {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                margin-bottom: 10px;
-                font-size: 13px;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                color: #7dd3fc;
-                font-weight: 700;
-            }
-            #snowball {
-                display: block;
-                width: 22px;
-                height: 22px;
-                flex: 0 0 auto;
-                border-radius: 50%;
-                background: radial-gradient(
-                    circle at 30% 30%,
-                    #ffffff,
-                    #bae6fd 70%,
-                    #7dd3fc
-                );
-                box-shadow: 0 0 12px rgba(186, 230, 253, 0.85);
-            }
-            #card-text {
-                margin: 0;
-                font-size: 23px;
-                line-height: 1.32;
-                font-weight: 600;
-                color: #f8fafc;
-            }
-        </style>
-    </head>
-    <body>
-        <div data-hf-id="hf-4vi9" id="root" data-composition-id="lower-third-slide2" data-start="0" data-width="1920" data-height="1080" data-duration="7">
-            <div data-hf-id="hf-4g0l" id="lower-third-clip" class="clip" data-start="0" data-duration="7" data-track-index="0">
-                <div data-hf-id="hf-1rt5" id="stage">
-                    <div data-hf-id="hf-iye0" id="card-slot">
-                        <div data-hf-id="hf-55rf" id="card">
-                            <div data-hf-id="hf-9xs3" id="card-accent" aria-hidden="true"></div>
-                            <div data-hf-id="hf-llcz" id="card-header">
-                                <span data-hf-id="hf-6wl5" id="snowball" aria-hidden="true"></span>
-                                <span data-hf-id="hf-nege">Mecánica</span>
-                            </div>
-                            <p data-hf-id="hf-6wy1" id="card-text">Dispara la bola de nieve por si mismo
-                                (nosotros No elegimos la dirección de
-                                disparo)</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>Lower Third Slide 2</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Inter"; font-weight: 700; font-display: block; src: url("assets/vendor/inter-latin-700-normal.woff2") format("woff2"); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+    .clip { position: absolute; inset: 0; }
+    #dialog { position: absolute; right: 80px; top: 350px; width: 790px; }
+    #card {
+      margin: 80px 0 0 80px; width: 710px; min-height: 310px; padding: 70px 36px 44px 40px;
+      background: #272727; border: 3px solid #d9b500; border-radius: 34px;
+    }
+    #text { font: 700 37px/1.36 "Inter", sans-serif; color: #fff; }
+    #text em { font-style: normal; color: #ffd21f; }
+    #avatar {
+      position: absolute; left: 0; top: 0; width: 162px; height: 162px; overflow: hidden;
+      border: 3px solid #d9b500; border-radius: 50%;
+    }
+    #avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #mouth-open { opacity: 0; }
+    .char { opacity: 0; }
+  </style>
+</head>
+<body>
+  <div data-hf-id="hf-riz6" id="root" data-composition-id="lower-third-slide2" data-start="0" data-width="1920" data-height="1080" data-duration="8">
+    <div data-hf-id="hf-zk1i" id="lower-third-clip" class="clip" data-start="0" data-duration="8" data-track-index="0">
+      <div data-hf-id="hf-4oq1" id="dialog">
+        <div data-hf-id="hf-55rf" id="card">
+          <!-- Cambia aquí el texto. <em>…</em> resalta en amarillo. -->
+          <p data-hf-id="hf-gavs" id="text">Dispara la bola de nieve <em data-hf-id="hf-be93">por sí mismo</em> (nosotros <em data-hf-id="hf-9aut">no elegimos</em> la dirección de disparo)</p>
         </div>
-        <script>
-            window.__timelines = window.__timelines || {};
-            const tl = gsap.timeline({ paused: true });
+        <div data-hf-id="hf-0gaq" id="avatar">
+          <img data-hf-id="hf-jyvr" id="mouth-closed" src="assets/mouth_closed.png" alt="">
+          <img data-hf-id="hf-oqkj" id="mouth-open" src="assets/mouth_open.png" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Una etiqueta por letra, sin mover el diseño mientras se escribe.
+    const chars = [];
+    const walker = document.createTreeWalker(document.getElementById("text"), NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const fragment = document.createDocumentFragment();
+      for (const letter of node.textContent.replace(/\s+/g, " ")) {
+        const span = document.createElement("span");
+        span.className = "char";
+        span.textContent = letter;
+        fragment.appendChild(span);
+        chars.push(span);
+      }
+      node.replaceWith(fragment);
+    }
 
-            const bounceCycle = 1.1;
-            const bounceRepeat = Math.max(
-                0,
-                Math.floor((6.0 - 0.7) / bounceCycle) - 1,
-            );
+    const TYPE_START = 0.7;
+    const MAX_TYPING = 5.5; // los textos largos se escriben más rápido para caber
+    const step = Math.min(0.055, MAX_TYPING / chars.length);
+    const MOUTH_EVERY = 0.13;
 
-            tl.fromTo(
-                "#card-slot",
-                { y: 18, scale: 0.97, opacity: 0 },
-                {
-                    y: 0,
-                    scale: 1,
-                    opacity: 1,
-                    duration: 0.55,
-                    ease: "power3.out",
-                },
-                0.15,
-            );
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dialog", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.1);
+    chars.forEach((span, i) => tl.set(span, { opacity: 1 }, TYPE_START + i * step));
 
-            tl.fromTo(
-                "#card",
-                { y: 0 },
-                {
-                    y: -6,
-                    duration: 2.6,
-                    ease: "sine.inOut",
-                    yoyo: true,
-                    repeat: 1,
-                    immediateRender: false,
-                },
-                0.7,
-            );
+    // La boca alterna mientras escribe y se cierra en la puntuación y al terminar.
+    const typeEnd = TYPE_START + chars.length * step;
+    let open = true;
+    for (let t = TYPE_START; t < typeEnd; t += MOUTH_EVERY) {
+      const letter = chars[Math.floor((t - TYPE_START) / step)]?.textContent ?? "";
+      tl.set("#mouth-open", { opacity: open && !/[.,;:!?()]/.test(letter) ? 1 : 0 }, t);
+      open = !open;
+    }
+    tl.set("#mouth-open", { opacity: 0 }, typeEnd);
+    tl.to("#dialog", { opacity: 0, duration: 0.6, ease: "power2.in" }, 7.4);
 
-            tl.to(
-                "#snowball",
-                {
-                    keyframes: [
-                        {
-                            x: 10,
-                            scale: 1.08,
-                            duration: 0.5,
-                            ease: "power2.out",
-                        },
-                        {
-                            x: -2,
-                            scale: 0.96,
-                            duration: 0.28,
-                            ease: "sine.inOut",
-                        },
-                        {
-                            x: 0,
-                            scale: 1,
-                            duration: 0.32,
-                            ease: "power2.inOut",
-                        },
-                    ],
-                    repeat: bounceRepeat,
-                },
-                0.7,
-            );
-
-            tl.fromTo(
-                "#card-accent",
-                { opacity: 0.7 },
-                {
-                    opacity: 1,
-                    duration: 1.3,
-                    ease: "sine.inOut",
-                    yoyo: true,
-                    repeat: 3,
-                    immediateRender: false,
-                },
-                0.3,
-            );
-
-            tl.to(
-                "#card-slot",
-                { opacity: 0, y: -12, duration: 1, ease: "power2.in" },
-                6,
-            );
-
-            window.__timelines["lower-third-slide2"] = tl;
-        </script>
-    </body>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["lower-third-slide2"] = tl;
+  </script>
+</body>
 </html>
