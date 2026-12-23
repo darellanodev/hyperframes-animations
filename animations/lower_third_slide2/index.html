@@ -23,6 +23,7 @@
     }
     #avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }
     #mouth-open { opacity: 0; }
+    #eyes-closed { opacity: 0; }
     .char { opacity: 0; }
   </style>
 </head>
@@ -37,6 +38,7 @@
         <div data-hf-id="hf-0gaq" id="avatar">
           <img data-hf-id="hf-jyvr" id="mouth-closed" src="assets/mouth_closed.png" alt="">
           <img data-hf-id="hf-oqkj" id="mouth-open" src="assets/mouth_open.png" alt="">
+          <img data-hf-id="hf-e2yb" id="eyes-closed" src="assets/eyes_closed.png" alt="">
         </div>
       </div>
     </div>
@@ -77,6 +79,25 @@
       open = !open;
     }
     tl.set("#mouth-open", { opacity: 0 }, typeEnd);
+
+    const mouthStateAt = (time) => {
+      if (time >= typeEnd) return 0;
+      let shouldBeOpen = true;
+      let mouthState = 0;
+      for (let t = TYPE_START; t <= time && t < typeEnd; t += MOUTH_EVERY) {
+        const letter = chars[Math.floor((t - TYPE_START) / step)]?.textContent ?? "";
+        mouthState = shouldBeOpen && !/[.,;:!?()]/.test(letter) ? 1 : 0;
+        shouldBeOpen = !shouldBeOpen;
+      }
+      return mouthState;
+    };
+
+    for (const [start, end] of [[1.85, 2.06], [3.18, 3.42], [4.72, 4.9], [5.63, 5.86], [6.52, 6.68]]) {
+      tl.set("#mouth-open", { opacity: 0 }, start);
+      tl.set("#eyes-closed", { opacity: 1 }, start);
+      tl.set("#eyes-closed", { opacity: 0 }, end);
+      tl.set("#mouth-open", { opacity: mouthStateAt(end) }, end);
+    }
     tl.to("#dialog", { opacity: 0, duration: 0.6, ease: "power2.in" }, 7.4);
 
     window.__timelines = window.__timelines || {};
