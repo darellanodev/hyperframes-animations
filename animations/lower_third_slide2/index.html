@@ -98,7 +98,7 @@
       tl.set("#eyes-closed", { opacity: 0 }, end);
       tl.set("#mouth-open", { opacity: mouthStateAt(end) }, end);
     }
-    tl.to("#dialog", { opacity: 0, duration: 0.6, ease: "power2.in" }, 7.4);
+    tl.to("#root", { opacity: 0, duration: 0.6, ease: "power2.in" }, 7.4);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["lower-third-slide2"] = tl;
