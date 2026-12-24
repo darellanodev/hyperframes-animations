@@ -42,6 +42,10 @@
         </div>
       </div>
     </div>
+    <audio id="woodpecker-1" class="clip" src="assets/woodpecker.mp3" data-start="0.7" data-duration="1.669" data-track-index="10" data-volume="1"></audio>
+    <audio id="woodpecker-2" class="clip" src="assets/woodpecker.mp3" data-start="2.369" data-duration="1.669" data-track-index="11" data-volume="1"></audio>
+    <audio id="woodpecker-3" class="clip" src="assets/woodpecker.mp3" data-start="4.038" data-duration="1.669" data-track-index="12" data-volume="1" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:1.282,&quot;v&quot;:1},{&quot;t&quot;:1.283,&quot;v&quot;:0}]}]}"></audio>
+    <audio id="woodpecker-4" class="clip" src="assets/woodpecker.mp3" data-start="5.707" data-duration="1.669" data-track-index="13" data-volume="0" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0}]}]}"></audio>
   </div>
   <script>
     // Una etiqueta por letra, sin mover el diseño mientras se escribe.
@@ -79,7 +83,6 @@
       open = !open;
     }
     tl.set("#mouth-open", { opacity: 0 }, typeEnd);
-
     const mouthStateAt = (time) => {
       if (time >= typeEnd) return 0;
       let shouldBeOpen = true;
