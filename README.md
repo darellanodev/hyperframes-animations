@@ -15,7 +15,7 @@ Pick an animation to see its commands:
 - [panel_steps](docs/usage.md#panel_steps)
 - [arm_display](docs/usage.md#arm_display)
 - [lower_third_slide](docs/usage.md#lower_third_slide)
-- [lower_third_slide2](docs/usage.md#lower_third_slide2)
+- [lower_third_slide_talking_avatar](docs/usage.md#lower_third_slide_talking_avatar)
 - [Extra render options](docs/usage.md#extra-render-options)
 
 ## Compositions

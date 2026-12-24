@@ -53,15 +53,15 @@ pnpm check animations/lower_third_slide
 pnpm render animations/lower_third_slide --format webm -f 60 -q standard -o renders/lower_third_slide.webm
 ```
 
-## lower_third_slide2
+## lower_third_slide_talking_avatar
 
 ```bash
 # Preview
-pnpm dev animations/lower_third_slide2
+pnpm dev animations/lower_third_slide_talking_avatar
 
 # Check
-pnpm check animations/lower_third_slide2
+pnpm check animations/lower_third_slide_talking_avatar
 
 # Render WebM (1920x1080, 60 fps, standard)
-pnpm render animations/lower_third_slide2 --format webm -f 60 -q standard -o renders/lower_third_slide2.webm
+pnpm render animations/lower_third_slide_talking_avatar --format webm -f 60 -q standard -o renders/lower_third_slide_talking_avatar.webm
 ```
